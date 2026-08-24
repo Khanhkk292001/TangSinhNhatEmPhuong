@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8c9d4" />
+  <meta name="description" content="Một món quà sinh nhật nhỏ dành cho Phương ♡" />
+  <title>Dành cho Phương ♡</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%99%A1%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="fx-layer" aria-hidden="true">
+    <div class="hearts-layer" id="heartsLayer"></div>
+    <div class="sparkle-layer" id="sparkleLayer"></div>
+  </div>
+
+  <!-- Màn hình 1: mở khóa bằng ngày sinh -->
+  <section id="lockScreen" class="screen lock-screen" aria-label="Mở khóa món quà">
+    <div class="lock-photo" aria-hidden="true"></div>
+    <div class="lock-wash" aria-hidden="true"></div>
+
+    <div class="lock-card" id="lockCard">
+      <div class="seal" aria-hidden="true">♡</div>
+      <p class="card-kicker">26 . 08</p>
+      <h1 class="card-title">Phương ơi, có một món quà nhỏ dành cho em...</h1>
+      <p class="card-sub">Nhưng trước tiên em phải mở khóa đã ♡</p>
+
+      <form id="unlockForm" class="unlock-form" autocomplete="off" novalidate>
+        <div class="date-fields" id="dateFields">
+          <label class="date-field">
+            <span>Ngày</span>
+            <input id="inputDay" name="day" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="DD" aria-label="Ngày sinh" />
+          </label>
+          <span class="date-slash" aria-hidden="true">/</span>
+          <label class="date-field">
+            <span>Tháng</span>
+            <input id="inputMonth" name="month" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="MM" aria-label="Tháng sinh" />
+          </label>
+          <span class="date-slash" aria-hidden="true">/</span>
+          <label class="date-field">
+            <span>Năm</span>
+            <input id="inputYear" name="year" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="YYYY" aria-label="Năm sinh" />
+          </label>
+        </div>
+
+        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+
+        <button type="submit" class="btn btn-gift" id="unlockBtn">
+          Mở món quà ♡
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Màn hình 2: trang sinh nhật -->
+  <section id="birthdayScreen" class="screen birthday-screen" hidden aria-label="Trang sinh nhật">
+    <div class="birthday-photo" aria-hidden="true"></div>
+    <div class="birthday-overlay" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div class="birthday-inner">
+      <p class="birthday-kicker">Happy Birthday ♡</p>
+
+      <div class="cake-scene" id="cakeScene">
+        <div class="cake-glow" aria-hidden="true"></div>
+
+        <div class="candles" id="candles" aria-hidden="true">
+          <div class="candle-wrap">
+            <span class="smoke"></span>
+            <span class="flame"><span class="flame-core"></span></span>
+            <span class="wick"></span>
+            <span class="candle-stick shade-a"></span>
+          </div>
+          <div class="candle-wrap tall">
+            <span class="smoke"></span>
+            <span class="flame"><span class="flame-core"></span></span>
+            <span class="wick"></span>
+            <span class="candle-stick shade-b"></span>
+          </div>
+          <div class="candle-wrap">
+            <span class="smoke"></span>
+            <span class="flame"><span class="flame-core"></span></span>
+            <span class="wick"></span>
+            <span class="candle-stick shade-c"></span>
+          </div>
+        </div>
+
+        <div class="toppings" aria-hidden="true">
+          <span class="berry b1"></span>
+          <span class="berry b2"></span>
+          <span class="berry b3"></span>
+          <span class="mini-heart h1">♡</span>
+          <span class="mini-heart h2">♡</span>
+          <span class="mini-heart h3">♡</span>
+        </div>
+
+        <div class="cake">
+          <div class="cake-top">
+            <p class="cake-inscription" id="cakeMessage"></p>
+          </div>
+          <div class="layer layer-top">
+            <span class="drip"></span>
+          </div>
+          <div class="layer layer-mid">
+            <span class="drip"></span>
+          </div>
+          <div class="layer layer-bot">
+            <span class="drip"></span>
+          </div>
+        </div>
+
+        <div class="plate" aria-hidden="true"></div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn btn-candle" id="candleBtn" aria-pressed="true">
+          🕯️ Tắt nến
+        </button>
+
+        <div class="player" id="player">
+          <div class="player-row">
+            <span class="player-icon" aria-hidden="true">🎵</span>
+            <div class="player-copy">
+              <p class="player-title" id="songTitle"></p>
+              <p class="player-hint" id="playerHint"></p>
+            </div>
+            <button type="button" class="btn btn-music" id="musicBtn" aria-pressed="false">
+              Bật nhạc ♫
+            </button>
+          </div>
+          <div class="progress" aria-hidden="true">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <audio id="birthdayAudio" preload="auto" loop></audio>
+  <script src="script.js"></script>
+</body>
+</html>
