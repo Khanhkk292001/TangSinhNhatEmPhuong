@@ -1,6 +1,7 @@
 /* =========================================================
    Birthday gift for Phương — frontend only
    Thay ảnh / nhạc / ngày sinh trong CONFIG bên dưới.
+   EmailJS: điền public ID trong emailjs-config.js (không dùng private key).
    ========================================================= */
 
 const CONFIG = {
@@ -14,6 +15,8 @@ const CONFIG = {
   songTitle: "Một bài hát dành cho em ♡",
   imagePath: "public/images/us.jpg",
   musicPath: "public/music/birthday.mp3",
+  midnightSongPath: "public/music/12h.mp3",
+  midnightSongTitle: "12h ♡",
   imageCandidates: [
     "public/images/us.jpg",
     "public/images/anhkiniem.jpg",
@@ -66,6 +69,104 @@ const CONFIG = {
     { text: "Anh vẫn muốn có em Phương trong đời. ♡", finale: true },
     { text: "Love you, em Phương iuu.", finale: true },
   ],
+  birthdayMoment: new Date(2026, 7, 26, 0, 0, 0).getTime(),
+  previewMidnightGift: false,
+  herQuestions: [
+    {
+      key: "firstThought",
+      ask: "Điều đầu tiên em nghĩ đến khi nhìn thấy món quà này là gì?",
+      label: "Điều đầu tiên em nghĩ đến",
+      mailLabel: "Điều đầu tiên em nghĩ đến khi nhìn thấy món quà",
+    },
+    {
+      key: "favoriteMemory",
+      ask: "Trong những khoảng thời gian chúng mình ở bên nhau, khoảnh khắc nào làm em vui nhất?",
+      label: "Khoảnh khắc em thích nhất",
+      mailLabel: "Khoảnh khắc em thích nhất",
+    },
+    {
+      key: "likesAboutMe",
+      ask: "Có điều gì anh làm mà em đặc biệt thích không?",
+      label: "Điều em thích ở anh",
+      mailLabel: "Điều em thích ở anh",
+    },
+    {
+      key: "dreamPlace",
+      ask: "Nếu được chọn một nơi để hai đứa cùng đi trong thời gian tới, em muốn đi đâu?",
+      label: "Nơi em muốn hai đứa đi",
+      mailLabel: "Nơi em muốn hai đứa cùng đi",
+    },
+    {
+      key: "wantsMeToImprove",
+      ask: "Có điều gì em muốn anh thay đổi hoặc cố gắng hơn không?",
+      label: "Điều em muốn anh cố gắng",
+      mailLabel: "Điều em muốn anh thay đổi hoặc cố gắng hơn",
+    },
+    {
+      key: "nextBirthday",
+      ask: "Nếu 1 năm nữa chúng mình vẫn ở bên nhau, em muốn sinh nhật năm sau sẽ như thế nào?",
+      label: "Sinh nhật năm sau em muốn",
+      mailLabel: "Sinh nhật năm sau em muốn như thế nào",
+    },
+    {
+      key: "recentHappiness",
+      ask: "Điều gì khiến em cảm thấy hạnh phúc gần đây?",
+      label: "Điều khiến em hạnh phúc gần đây",
+      mailLabel: "Điều khiến em hạnh phúc gần đây",
+    },
+    {
+      key: "whenTired",
+      ask: "Khi mệt mỏi nhất, em muốn được đối xử như thế nào?",
+      label: "Khi mệt em muốn được đối xử",
+      mailLabel: "Khi mệt mỏi nhất, em muốn được đối xử",
+    },
+    {
+      key: "feelLoved",
+      ask: "Điều gì khiến em cảm thấy được yêu thương?",
+      label: "Điều khiến em cảm thấy được yêu thương",
+      mailLabel: "Điều khiến em cảm thấy được yêu thương",
+    },
+    {
+      key: "relationshipFear",
+      ask: "Em sợ điều gì nhất trong một mối quan hệ?",
+      label: "Điều em sợ nhất trong mối quan hệ",
+      mailLabel: "Điều em sợ nhất trong một mối quan hệ",
+    },
+    {
+      key: "wantToTry",
+      ask: "Có điều gì em muốn làm nhưng chưa dám thử không?",
+      label: "Điều em muốn làm nhưng chưa dám thử",
+      mailLabel: "Điều em muốn làm nhưng chưa dám thử",
+    },
+    {
+      key: "reasonToStay",
+      ask: "Điều gì khiến em quyết định ở lại với một người?",
+      label: "Điều khiến em quyết định ở lại",
+      mailLabel: "Điều khiến em quyết định ở lại với một người",
+    },
+    {
+      key: "extraShare",
+      ask: "Những điều em muốn chia sẻ với anh thêm",
+      label: "Những điều em muốn chia sẻ thêm",
+      mailLabel: "Những điều em muốn chia sẻ với anh thêm",
+    },
+  ],
+  secretLines: [
+    { text: "Anh có một điều muốn nói với em...", finale: false },
+    { text: "là rất nhiều năm nữa vẫn muốn được làm cho em", finale: true },
+    { text: "Yêu em iuu nhiều lớm. Cảm ơn vì đã gặp được em iuu", finale: true },
+  ],
+  midnightGift: {
+    button: "🌙 Anh để dành điều này đến đúng 0 giờ…",
+    kicker: "0 giờ 00",
+    title: "Đúng phút này",
+    caption: "Anh với em, một khung hình. Một tương lai nhaa",
+    lines: [
+      "Anh không muốn món quà này bị lẫn.",
+      "Anh để dành đến đúng 0 giờ — khi em chính thức thêm một tuổi.",
+      "Chúc em iuu một tuổi mới thật dịu dàng. ♡",
+    ],
+  },
 };
 
 const lockScreen = document.getElementById("lockScreen");
@@ -110,6 +211,32 @@ const progressTrack = document.getElementById("progressTrack");
 const volumeSlider = document.getElementById("volumeSlider");
 const timeCurrent = document.getElementById("timeCurrent");
 const timeDuration = document.getElementById("timeDuration");
+const herTurnBtn = document.getElementById("herTurnBtn");
+const herOverlay = document.getElementById("herOverlay");
+const momentTitle = document.getElementById("momentTitle");
+const momentSub = document.getElementById("momentSub");
+const countdownEl = document.getElementById("countdown");
+const cdH = document.getElementById("cdH");
+const cdM = document.getElementById("cdM");
+const cdS = document.getElementById("cdS");
+const midnightBtn = document.getElementById("midnightBtn");
+const midnightOverlay = document.getElementById("midnightOverlay");
+
+const STORAGE_KEY = "phuong-her-letter-2026";
+const LETTER_DIVIDER = "────────────────";
+const emptyHerState = () => ({
+  answers: CONFIG.herQuestions.map(() => ""),
+  finalChoice: "",
+  sent: false,
+});
+
+let herState = emptyHerState();
+let herIndex = 0;
+let countdownTimer = 0;
+let momentCelebrated = false;
+let previewMoment = 0;
+let letterSending = false;
+let emailjsReady = false;
 
 let candlesLit = true;
 let musicPlaying = false;
@@ -171,6 +298,24 @@ function probeImage(src) {
     img.onerror = () => resolve("");
     img.src = src;
   });
+}
+
+async function switchToMidnightSong() {
+  audio.pause();
+  audio.loop = false;
+  audio.src = CONFIG.midnightSongPath;
+  audio.currentTime = 0;
+  document.getElementById("songTitle").textContent = CONFIG.midnightSongTitle;
+  const playing = await tryPlayMusic();
+  if (!playing) return;
+  const stopWhenDone = () => {
+    audio.pause();
+    audio.currentTime = 0;
+    musicPlaying = false;
+    updateMusicUi();
+    audio.removeEventListener("ended", stopWhenDone);
+  };
+  audio.addEventListener("ended", stopWhenDone);
 }
 
 async function discoverImages() {
@@ -360,6 +505,7 @@ function goToBirthday() {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => birthdayScreen.classList.add("is-on"));
     });
+    startCountdown();
   }, 850);
 }
 
@@ -514,8 +660,9 @@ function openGift() {
   }, 900);
 }
 
-function startCinematic() {
+function startCinematic(lines = CONFIG.cinematicLines) {
   closeOverlay(giftOverlay);
+  const sequence = lines;
   const hero = CONFIG.imagePath;
   cinePhoto.style.backgroundImage = imageUrl(hero);
   cinePhoto.style.animation = "none";
@@ -527,16 +674,18 @@ function startCinematic() {
   cinematic.hidden = false;
   requestAnimationFrame(() => cinematic.classList.add("is-open"));
   markTrail("gift");
+  maybeUnlockHerTurn();
 
   let step = 0;
   const playStep = () => {
-    if (step >= CONFIG.cinematicLines.length) {
+    if (step >= sequence.length) {
       cineBackBtn.hidden = false;
       markTrail("finale");
+      maybeUnlockHerTurn();
       celebrate(22);
       return;
     }
-    const line = CONFIG.cinematicLines[step];
+    const line = sequence[step];
     cineLine.classList.remove("is-in", "is-finale");
     window.setTimeout(() => {
       cineLine.textContent = line.text;
@@ -559,6 +708,7 @@ function closeCinematic() {
   cinematic.classList.remove("is-open");
   window.setTimeout(() => {
     cinematic.hidden = true;
+    maybeUnlockHerTurn();
   }, 500);
 }
 
@@ -597,6 +747,456 @@ function seekMusic(event) {
   const rect = progressTrack.getBoundingClientRect();
   const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
   audio.currentTime = ratio * audio.duration;
+}
+
+function pad2(value) {
+  return String(value).padStart(2, "0");
+}
+
+function loadHerState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved && Array.isArray(saved.answers)) {
+      herState = {
+        answers: [...emptyHerState().answers].map((blank, i) => saved.answers[i] || blank),
+        finalChoice: saved.finalChoice || "",
+        sent: Boolean(saved.sent || saved.copied),
+      };
+    }
+  } catch (error) {
+    herState = emptyHerState();
+  }
+}
+
+function saveHerState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(herState));
+}
+
+function maybeUnlockHerTurn() {
+  if (progress.gift || progress.finale) {
+    showButton(herTurnBtn);
+  }
+}
+
+function setCountdown(diff) {
+  const hours = Math.floor(diff / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+  cdH.textContent = pad2(hours);
+  cdM.textContent = pad2(mins);
+  cdS.textContent = pad2(secs);
+}
+
+function celebrateBirthdayMoment() {
+  if (momentCelebrated) return;
+  momentCelebrated = true;
+  countdownEl.hidden = true;
+  candlesLit = true;
+  updateCandleUi();
+  cakeScene.classList.add("is-birthday");
+  birthdayScreen.classList.add("is-lights-out");
+
+  window.setTimeout(() => {
+    switchToMidnightSong();
+    momentTitle.textContent = "🎉 HAPPY BIRTHDAY EM PHƯƠNG IU ♡";
+    momentSub.hidden = false;
+    momentSub.textContent = "Hôm nay là ngày của em rồi.";
+  }, 1100);
+
+  window.setTimeout(() => {
+    birthdayScreen.classList.remove("is-lights-out");
+    celebrate(24);
+    burstHearts();
+  }, 3400);
+
+  window.setTimeout(() => unlockMidnightGift(), 4600);
+}
+
+function showBirthdayDay() {
+  countdownEl.hidden = true;
+  cakeScene.classList.add("is-birthday");
+  momentTitle.textContent = "Hôm nay là ngày của em rồi ♡";
+  momentSub.hidden = true;
+  unlockMidnightGift();
+}
+
+function birthdayTarget() {
+  if (!CONFIG.previewMidnightGift) return CONFIG.birthdayMoment;
+  if (!previewMoment) previewMoment = Date.now() + 8000;
+  return previewMoment;
+}
+
+function tickCountdown() {
+  const diff = birthdayTarget() - Date.now();
+  if (diff <= 0) {
+    window.clearInterval(countdownTimer);
+    celebrateBirthdayMoment();
+    return;
+  }
+  countdownEl.hidden = false;
+  momentTitle.textContent = "Còn một chút nữa thôi... ♡";
+  setCountdown(diff);
+}
+
+function startCountdown() {
+  window.clearInterval(countdownTimer);
+  const diff = birthdayTarget() - Date.now();
+  if (diff <= 0) {
+    showBirthdayDay();
+    return;
+  }
+  tickCountdown();
+  countdownTimer = window.setInterval(tickCountdown, 1000);
+}
+
+function unlockMidnightGift() {
+  const gift = CONFIG.midnightGift;
+  midnightBtn.textContent = gift.button;
+  showButton(midnightBtn);
+}
+
+function openMidnightGift() {
+  const gift = CONFIG.midnightGift;
+  document.getElementById("midnightKicker").textContent = gift.kicker;
+  document.getElementById("midnightTitle").textContent = gift.title;
+  document.getElementById("midnightCaption").textContent = gift.caption;
+  document.getElementById("midnightPhoto").src = CONFIG.imagePath;
+  const copy = document.getElementById("midnightCopy");
+  copy.innerHTML = "";
+  gift.lines.forEach((line, index) => {
+    const p = document.createElement("p");
+    p.textContent = line;
+    copy.appendChild(p);
+    window.setTimeout(() => p.classList.add("is-in"), 180 + index * 280);
+  });
+  openOverlay(midnightOverlay);
+  celebrate(10);
+}
+
+function closeMidnightGift() {
+  closeOverlay(midnightOverlay);
+}
+
+function showHerStage(id) {
+  document.querySelectorAll(".her-stage").forEach((stage) => {
+    stage.hidden = stage.id !== id;
+    if (stage.id === id) {
+      stage.classList.remove("is-swap");
+      void stage.offsetWidth;
+      stage.classList.add("is-swap");
+    }
+  });
+  const closeBtn = document.getElementById("closeHerBtn");
+  if (closeBtn) closeBtn.hidden = id === "herFinal";
+}
+
+function renderQuestion() {
+  const total = CONFIG.herQuestions.length;
+  const current = CONFIG.herQuestions[herIndex];
+  document.getElementById("herProgressLabel").textContent = `Câu ${herIndex + 1} / ${total}`;
+  document.getElementById("herProgressBar").style.width = `${((herIndex + 1) / total) * 100}%`;
+  document.getElementById("herAsk").textContent = current.ask;
+  document.getElementById("herAnswer").value = herState.answers[herIndex] || "";
+  showHerStage("herQuestion");
+  window.setTimeout(() => document.getElementById("herAnswer").focus(), 250);
+}
+
+function commitAnswer(skipped) {
+  const value = skipped ? "" : document.getElementById("herAnswer").value.trim();
+  if (!skipped) herState.answers[herIndex] = value;
+  else if (!herState.answers[herIndex]) herState.answers[herIndex] = "";
+  saveHerState();
+  herIndex += 1;
+  if (herIndex >= CONFIG.herQuestions.length) {
+    openFinalQuestion();
+    return;
+  }
+  renderQuestion();
+}
+
+function openFinalQuestion() {
+  showHerStage("herFinal");
+  const ask = document.getElementById("herFinalAsk");
+  const choices = document.getElementById("herChoices");
+  const promise = document.getElementById("herPromise");
+  ask.hidden = true;
+  choices.hidden = true;
+  promise.hidden = true;
+  window.setTimeout(() => {
+    ask.hidden = false;
+    choices.hidden = false;
+    celebrate(10);
+  }, 1000);
+}
+
+function onFinalChoice(choice) {
+  herState.finalChoice = choice;
+  saveHerState();
+  celebrate(16);
+  burstHearts();
+  document.getElementById("herChoices").hidden = true;
+  document.getElementById("herPromise").hidden = false;
+  window.setTimeout(showPhuongLetter, 1600);
+}
+
+function answerOrBlank(index) {
+  return (herState.answers[index] || "").trim() || "(em chưa viết)";
+}
+
+function formatSentAt() {
+  return new Date().toLocaleString("vi-VN", {
+    timeZone: "Asia/Ho_Chi_Minh",
+    weekday: "long",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+function letterParams() {
+  const { toEmail } = emailJsKeys();
+  const params = {
+    from_name: "Phương",
+    to_name: "Anh",
+    subject: "💌 Phương đã gửi cho anh một lá thư",
+    finalAnswer: herState.finalChoice || "(em chưa viết)",
+    sentAt: formatSentAt(),
+  };
+  if (toEmail) {
+    params.to_email = toEmail;
+    params.user_email = toEmail;
+    params.email = toEmail;
+  }
+  CONFIG.herQuestions.forEach((question, index) => {
+    params[question.key] = answerOrBlank(index);
+  });
+  params.message = letterText(params);
+  return params;
+}
+
+function letterText(params = letterParams()) {
+  const sections = CONFIG.herQuestions.map((question) => (
+    `${question.mailLabel}:\n\n${params[question.key]}`
+  ));
+  return [
+    "💌 LÁ THƯ CỦA PHƯƠNG",
+    "",
+    sections.join(`\n\n${LETTER_DIVIDER}\n\n`),
+    "",
+    LETTER_DIVIDER,
+    "",
+    `Câu trả lời cuối cùng:\n\n${params.finalAnswer}`,
+    "",
+    LETTER_DIVIDER,
+    "",
+    `Ngày gửi:\n${params.sentAt}`,
+    "",
+    "— Phương ♡",
+  ].join("\n");
+}
+
+function emailJsKeys() {
+  const env = (typeof window !== "undefined" && window.EMAILJS_CONFIG) || {};
+  return {
+    serviceId: String(env.serviceId || "").trim(),
+    templateId: String(env.templateId || "").trim(),
+    publicKey: String(env.publicKey || "").trim(),
+    toEmail: String(env.toEmail || "").trim(),
+  };
+}
+
+function initEmailJs() {
+  const { publicKey } = emailJsKeys();
+  if (!publicKey || emailjsReady || typeof emailjs === "undefined") return;
+  emailjs.init({ publicKey });
+  emailjsReady = true;
+}
+
+function setSendButtonState(state) {
+  const button = document.getElementById("sendLetterBtn");
+  const label = document.getElementById("sendLetterLabel");
+  button.classList.remove("is-loading", "is-sent");
+  button.disabled = state === "loading" || state === "sent";
+  if (state === "loading") {
+    button.classList.add("is-loading");
+    label.textContent = "Đang gửi thư cho anh...";
+  } else if (state === "sent") {
+    button.classList.add("is-sent");
+    label.textContent = "Đã gửi 💌";
+  } else {
+    label.textContent = "💌 Gửi thư cho anh ♡";
+  }
+}
+
+function hideSendFeedback() {
+  document.getElementById("sendStatus").hidden = true;
+  document.getElementById("sendWait").hidden = true;
+  document.getElementById("retrySendBtn").hidden = true;
+  document.getElementById("resendBtn").hidden = true;
+  document.getElementById("sendFx").hidden = true;
+  document.getElementById("sendFx").classList.remove("is-on");
+}
+
+function showSendSuccessCopy() {
+  const status = document.getElementById("sendStatus");
+  status.hidden = false;
+  status.classList.remove("is-error");
+  status.classList.add("is-ok");
+  document.getElementById("sendTitle").textContent = "Anh nhận được thư rồi nhé ♡";
+  document.getElementById("sendSub").textContent = "Em gửi thành công rồi đó.";
+  document.getElementById("sendWait").hidden = false;
+  document.getElementById("retrySendBtn").hidden = true;
+  document.getElementById("resendBtn").hidden = false;
+  document.getElementById("psstBtn").hidden = false;
+}
+
+function describeSendError(error) {
+  const text = String(error && (error.text || error.message) || "").toLowerCase();
+  const status = Number(error && error.status) || 0;
+  if (text.includes("recipient")) {
+    return "Anh mở EmailJS → template → ô To Email, điền Gmail của anh (hoặc {{to_email}}) rồi Save.";
+  }
+  if (text.includes("service not found") || text.includes("service id")) {
+    return "Service ID chưa đúng, hoặc Gmail trong EmailJS chưa Connect Account.";
+  }
+  if (text.includes("template")) {
+    return "Template ID chưa đúng, hoặc template chưa được Save.";
+  }
+  if (text.includes("public key") || text.includes("user_id") || status === 401) {
+    return "Public Key chưa đúng.";
+  }
+  if (status === 412 || text.includes("gmail")) {
+    return "Gmail trong EmailJS cần Connect Account lại.";
+  }
+  if (status === 403) {
+    return "EmailJS đang chặn domain này. Vào Account → Security, thêm localhost và github.io.";
+  }
+  return "Đừng lo, câu trả lời của em vẫn còn ở đây.";
+}
+
+function showSendErrorCopy(error) {
+  const status = document.getElementById("sendStatus");
+  status.hidden = false;
+  status.classList.remove("is-ok");
+  status.classList.add("is-error");
+  document.getElementById("sendTitle").textContent = "Ôi... hình như lá thư chưa gửi được 🥺";
+  document.getElementById("sendSub").textContent = describeSendError(error);
+  document.getElementById("sendWait").hidden = true;
+  document.getElementById("retrySendBtn").hidden = false;
+  document.getElementById("resendBtn").hidden = true;
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
+async function playSendSuccessFx() {
+  const fx = document.getElementById("sendFx");
+  const icon = document.getElementById("sendFxIcon");
+  fx.hidden = false;
+  fx.classList.add("is-on");
+  celebrate(14);
+  burstHearts();
+  for (const frame of ["💌", "✨", "❤️"]) {
+    icon.textContent = frame;
+    await sleep(420);
+  }
+}
+
+function renderLetterStage() {
+  const params = letterParams();
+  document.getElementById("phuongLetter").textContent = letterText(params);
+  hideSendFeedback();
+  document.getElementById("psstBtn").hidden = !herState.sent;
+  if (herState.sent) {
+    setSendButtonState("sent");
+    showSendSuccessCopy();
+  } else {
+    setSendButtonState("idle");
+  }
+  showHerStage("herLetterStage");
+}
+
+function showPhuongLetter() {
+  renderLetterStage();
+}
+
+async function sendPhuongLetter() {
+  if (letterSending) return;
+  const { serviceId, templateId, publicKey } = emailJsKeys();
+  hideSendFeedback();
+  setSendButtonState("loading");
+  letterSending = true;
+
+  if (!serviceId || !templateId || !publicKey || typeof emailjs === "undefined") {
+    letterSending = false;
+    setSendButtonState("idle");
+    showSendErrorCopy();
+    return;
+  }
+
+  try {
+    initEmailJs();
+    await emailjs.send(serviceId, templateId, letterParams(), { publicKey });
+    herState.sent = true;
+    saveHerState();
+    await playSendSuccessFx();
+    setSendButtonState("sent");
+    showSendSuccessCopy();
+  } catch (error) {
+    console.error("EmailJS send failed", error);
+    setSendButtonState("idle");
+    showSendErrorCopy(error);
+  } finally {
+    letterSending = false;
+  }
+}
+
+function resetHerChapterUi() {
+  herIndex = 0;
+  herState = emptyHerState();
+  saveHerState();
+  letterSending = false;
+  const answer = document.getElementById("herAnswer");
+  if (answer) answer.value = "";
+  document.getElementById("herFinalAsk").hidden = true;
+  document.getElementById("herChoices").hidden = true;
+  document.getElementById("herPromise").hidden = true;
+  hideSendFeedback();
+  setSendButtonState("idle");
+  document.getElementById("psstBtn").hidden = true;
+}
+
+function openHerChapter() {
+  resetHerChapterUi();
+  openOverlay(herOverlay);
+  showHerStage("herIntro");
+}
+
+function startHerCinematic() {
+  closeOverlay(herOverlay);
+  startCinematic(CONFIG.secretLines);
+}
+
+function setupHerChapter() {
+  herTurnBtn.addEventListener("click", openHerChapter);
+  document.getElementById("closeHerBtn").addEventListener("click", () => closeOverlay(herOverlay));
+  document.getElementById("herStartBtn").addEventListener("click", () => {
+    herIndex = 0;
+    renderQuestion();
+  });
+  document.getElementById("herSkipBtn").addEventListener("click", () => commitAnswer(true));
+  document.getElementById("herNextBtn").addEventListener("click", () => commitAnswer(false));
+  document.getElementById("herChoices").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-choice]");
+    if (button) onFinalChoice(button.dataset.choice);
+  });
+  document.getElementById("sendLetterBtn").addEventListener("click", sendPhuongLetter);
+  document.getElementById("retrySendBtn").addEventListener("click", sendPhuongLetter);
+  document.getElementById("resendBtn").addEventListener("click", sendPhuongLetter);
+  document.getElementById("psstBtn").addEventListener("click", startHerCinematic);
 }
 
 function setupDateInputs() {
@@ -648,6 +1248,13 @@ function setupDiscovery() {
   cineBackBtn.addEventListener("click", closeCinematic);
   secretHeart.addEventListener("click", onSecretHeart);
   themeBtn.addEventListener("click", toggleNight);
+  setupHerChapter();
+  midnightBtn.textContent = CONFIG.midnightGift.button;
+  midnightBtn.addEventListener("click", openMidnightGift);
+  document.getElementById("closeMidnightBtn").addEventListener("click", closeMidnightGift);
+  midnightOverlay.addEventListener("click", (event) => {
+    if (event.target === midnightOverlay) closeMidnightGift();
+  });
 
   memoriesOverlay.addEventListener("click", (event) => {
     if (event.target === memoriesOverlay) closeMemories();
@@ -659,6 +1266,8 @@ function setupDiscovery() {
 
 async function init() {
   document.getElementById("cakeMessage").innerHTML = CONFIG.cakeMessage;
+  loadHerState();
+  initEmailJs();
   setupDateInputs();
   setupMusic();
   setupDiscovery();

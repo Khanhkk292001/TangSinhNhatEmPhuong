@@ -1,0 +1,100 @@
+Subject:
+💌 Phương đã gửi cho anh một lá thư
+
+To Email:
+{{to_email}}
+
+(hoặc điền thẳng Gmail của anh, ví dụ tenanh@gmail.com)
+
+Content:
+
+💌 LÁ THƯ CỦA PHƯƠNG
+
+Điều đầu tiên em nghĩ đến khi nhìn thấy món quà:
+
+{{firstThought}}
+
+────────────────
+
+Khoảnh khắc em thích nhất:
+
+{{favoriteMemory}}
+
+────────────────
+
+Điều em thích ở anh:
+
+{{likesAboutMe}}
+
+────────────────
+
+Nơi em muốn hai đứa cùng đi:
+
+{{dreamPlace}}
+
+────────────────
+
+Điều em muốn anh thay đổi hoặc cố gắng hơn:
+
+{{wantsMeToImprove}}
+
+────────────────
+
+Sinh nhật năm sau em muốn như thế nào:
+
+{{nextBirthday}}
+
+────────────────
+
+Điều khiến em hạnh phúc gần đây:
+
+{{recentHappiness}}
+
+────────────────
+
+Khi mệt mỏi nhất, em muốn được đối xử:
+
+{{whenTired}}
+
+────────────────
+
+Điều khiến em cảm thấy được yêu thương:
+
+{{feelLoved}}
+
+────────────────
+
+Điều em sợ nhất trong một mối quan hệ:
+
+{{relationshipFear}}
+
+────────────────
+
+Điều em muốn làm nhưng chưa dám thử:
+
+{{wantToTry}}
+
+────────────────
+
+Điều khiến em quyết định ở lại với một người:
+
+{{reasonToStay}}
+
+────────────────
+
+Những điều em muốn chia sẻ với anh thêm:
+
+{{extraShare}}
+
+────────────────
+
+Câu trả lời cuối cùng:
+
+{{finalAnswer}}
+
+────────────────
+
+Ngày gửi:
+{{sentAt}}
+
+— Phương ♡

@@ -72,6 +72,18 @@
 
     <div class="birthday-inner">
       <p class="birthday-kicker">Happy Birthday ♡</p>
+      <div class="moment-banner" id="momentBanner">
+        <p class="moment-title" id="momentTitle">Còn một chút nữa thôi... ♡</p>
+        <p class="countdown" id="countdown" aria-live="polite">
+          <span id="cdH">00</span>
+          <span class="cd-sep">:</span>
+          <span id="cdM">00</span>
+          <span class="cd-sep">:</span>
+          <span id="cdS">00</span>
+        </p>
+        <p class="moment-sub" id="momentSub" hidden></p>
+        <button type="button" class="btn btn-reveal midnight-btn" id="midnightBtn" hidden></button>
+      </div>
 
       <div class="cake-scene" id="cakeScene" role="button" tabindex="0" aria-label="Bánh sinh nhật, bấm để xem lời nhắn">
         <div class="cake-glow" aria-hidden="true"></div>
@@ -136,6 +148,7 @@
           <button type="button" class="btn btn-soft" id="memoriesBtn" hidden>📸 Kỷ niệm của chúng mình</button>
           <button type="button" class="btn btn-soft" id="letterBtn" hidden>💌 Anh có một điều muốn nói...</button>
           <button type="button" class="btn btn-soft" id="giftBtn" hidden>🎁 Hình như vẫn còn một món nữa...</button>
+          <button type="button" class="btn btn-reveal" id="herTurnBtn" hidden>💌 Đến lượt em rồi...</button>
         </div>
 
         <div class="player" id="player">
@@ -219,7 +232,82 @@
   </section>
 
 
+  <div class="overlay" id="midnightOverlay" hidden>
+    <div class="letter-paper midnight-card" id="midnightCard">
+      <p class="letter-kicker" id="midnightKicker">0 giờ 00</p>
+      <h2 class="overlay-title" id="midnightTitle">Đúng phút này</h2>
+      <figure class="polaroid midnight-polaroid">
+        <img id="midnightPhoto" alt="Chúng mình" />
+        <figcaption id="midnightCaption"></figcaption>
+      </figure>
+      <div class="letter-body midnight-copy" id="midnightCopy"></div>
+      <button type="button" class="btn btn-gift" id="closeMidnightBtn">Quay lại bánh ♡</button>
+    </div>
+  </div>
+
+  <div class="overlay her-overlay" id="herOverlay" hidden>
+    <div class="her-card letter-paper" id="herCard">
+      <div class="her-stage" id="herIntro">
+        <h2 class="overlay-title">Anh đã nói với em khá nhiều điều rồi.</h2>
+        <p class="her-lead">Giờ anh muốn nghe những điều em muốn nói với anh. ♡</p>
+        <button type="button" class="btn btn-gift" id="herStartBtn">Em muốn nói... ♡</button>
+      </div>
+
+      <div class="her-stage" id="herQuestion" hidden>
+        <p class="her-progress-label" id="herProgressLabel">Câu 1 / 13</p>
+        <div class="her-progress"><span id="herProgressBar"></span></div>
+        <p class="her-ask" id="herAsk"></p>
+        <textarea id="herAnswer" rows="5" maxlength="600" placeholder="Em muốn nói với anh rằng..."></textarea>
+        <div class="her-actions">
+          <button type="button" class="btn btn-soft" id="herSkipBtn">Bỏ qua</button>
+          <button type="button" class="btn btn-gift" id="herNextBtn">Tiếp tục →</button>
+        </div>
+      </div>
+
+      <div class="her-stage" id="herFinal" hidden>
+        <p class="her-soft" id="herFinalLead">Anh hỏi em câu cuối nhé...</p>
+        <p class="her-ask" id="herFinalAsk" hidden>Em có muốn cùng anh viết tiếp những câu chuyện sau này không? ♡</p>
+        <div class="her-choices" id="herChoices" hidden>
+          <button type="button" class="btn btn-gift" data-choice="Có chứ">💗 Có chứ</button>
+          <button type="button" class="btn btn-gift" data-choice="Tất nhiên rồi">❤️ Tất nhiên rồi</button>
+        </div>
+        <p class="her-promise" id="herPromise" hidden>Anh sẽ coi câu trả lời này là một lời hứa nhỏ nhé. ♡</p>
+      </div>
+
+      <div class="her-stage" id="herLetterStage" hidden>
+        <p class="her-soft">Anh đã nói hết những điều anh muốn nói...</p>
+        <p class="her-lead">Giờ em cũng có một lá thư gửi lại anh. ♡</p>
+        <article class="phuong-letter" id="phuongLetter"></article>
+
+        <div class="send-fx" id="sendFx" hidden aria-hidden="true">
+          <span class="send-envelope" id="sendEnvelope">💌</span>
+          <span class="send-fx-icon" id="sendFxIcon">💌</span>
+        </div>
+
+        <button type="button" class="btn btn-gift btn-send-letter" id="sendLetterBtn">
+          <span class="send-heart" aria-hidden="true">♡</span>
+          <span class="send-label" id="sendLetterLabel">💌 Gửi thư cho anh ♡</span>
+          <span class="send-spinner" aria-hidden="true"></span>
+        </button>
+
+        <div class="send-status" id="sendStatus" hidden>
+          <p class="her-promise send-title" id="sendTitle"></p>
+          <p class="her-soft send-sub" id="sendSub"></p>
+          <p class="her-soft send-wait" id="sendWait" hidden>Giờ thì chờ anh đọc thư nhé...</p>
+        </div>
+
+        <button type="button" class="btn btn-soft" id="retrySendBtn" hidden>Thử gửi lại ♡</button>
+        <button type="button" class="her-resend" id="resendBtn" hidden>Gửi lại</button>
+        <button type="button" class="her-psst" id="psstBtn" hidden>Psst... hình như vẫn còn một thứ nữa ♡</button>
+      </div>
+
+      <button type="button" class="btn btn-soft her-close" id="closeHerBtn">Quay lại bánh ♡</button>
+    </div>
+  </div>
+
   <audio id="birthdayAudio" preload="metadata" loop></audio>
+  <script src="vendor/email.min.js"></script>
+  <script src="emailjs-config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

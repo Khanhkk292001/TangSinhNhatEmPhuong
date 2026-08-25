@@ -1,0 +1,13 @@
+{
+  "name": "sinh-nhat-phuong",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/apply-emailjs-env.mjs",
+    "dev": "npx --yes serve -l 4173 --no-clipboard .",
+    "prebuild": "node scripts/apply-emailjs-env.mjs",
+    "build": "node --check emailjs-config.js && node --check script.js"
+  },
+  "dependencies": {
+    "@emailjs/browser": "^4.4.1"
+  }
+}
